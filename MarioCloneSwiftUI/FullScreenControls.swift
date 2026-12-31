@@ -11,11 +11,11 @@ struct FullScreenControls: View {
                     DragGesture(minimumDistance: 0)
                         .onChanged{ _ in
                             inputManager.beginInput(
-                                input: .left
+                                input: .jump
                             )
                         }.onEnded{ _ in
                             inputManager.endInput(
-                                input: .left
+                                input: .jump
                             )
                         }
                 )

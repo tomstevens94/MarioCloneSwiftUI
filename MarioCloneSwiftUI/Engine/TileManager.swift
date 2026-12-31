@@ -65,6 +65,9 @@ class TileManager {
     func getBroadPhaseCollisions(at entityPosition: CGPoint, entitySize: CGSize) -> [TileData] {
         let xMin = floor(entityPosition.x / tileSize)
         let yMin = floor(entityPosition.y / tileSize)
+        
+        guard yMin >= 0 else { return [] }
+        
         let xMax = ceil((entityPosition.x + entitySize.width) / tileSize)
         let yMax = ceil((entityPosition.y + entitySize.height) / tileSize)
         

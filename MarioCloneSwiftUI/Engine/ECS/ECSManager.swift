@@ -7,7 +7,8 @@ class ECSManager {
     
     init(tileManager: TileManager, inputManager: InputManager) {
         systems = [
-            ControlSystem(inputManager: inputManager),
+            WalkSystem(inputManager: inputManager),
+            JumpSystem(inputManager: inputManager),
             GravitySystem(),
             MovementSystem(),
             TileCollisionSystem(tileManager: tileManager, renderSystem: renderSystem),

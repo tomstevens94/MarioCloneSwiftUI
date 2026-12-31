@@ -74,7 +74,7 @@ extension ContentView {
             let mario = ecsManager.createEntity()
             
             ecsManager.addComponentToEntity(
-                PositionComponent(x: 110.0, y: 20.0),
+                PositionComponent(x: 30.0, y: 20.0),
                 to: mario
             )
             ecsManager.addComponentToEntity(
@@ -96,13 +96,17 @@ extension ContentView {
             ecsManager.addComponentToEntity(
                 InputComponent(
                     acceptedInputs: Set(
-                        [.left, .right]
+                        [.left, .right, .jump]
                     )
                 ),
                 to: mario
             )
             ecsManager.addComponentToEntity(
                 WalkComponent(speed: 1),
+                to: mario
+            )
+            ecsManager.addComponentToEntity(
+                JumpComponent(power: 300, isJumping: false),
                 to: mario
             )
             

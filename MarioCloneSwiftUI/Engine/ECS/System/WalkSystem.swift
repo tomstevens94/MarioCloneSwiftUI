@@ -1,6 +1,8 @@
 import SwiftUI
 
-class ControlSystem: Updatable {
+let walkInputs: [Input] = [.left, .right]
+
+class WalkSystem: Updatable {
     private var inputManager: InputManager
     
     init(inputManager: InputManager) {
@@ -24,7 +26,7 @@ class ControlSystem: Updatable {
                    let walk = componentManager.get(WalkComponent.self, for: entity),
                    var velocity = componentManager.get(VelocityComponent.self, for: entity){
                     
-                    guard input.acceptedInputs.contains(activeInput) else {
+                    guard input.acceptedInputs.contains(activeInput) && walkInputs.contains(activeInput) else {
                         continue
                     }
                         

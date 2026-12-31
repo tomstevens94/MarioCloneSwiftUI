@@ -1,7 +1,7 @@
 import Foundation
 
 enum Input {
- case left, right
+ case left, right, jump
 }
 
 class InputManager {

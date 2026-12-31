@@ -130,6 +130,12 @@ class TileCollisionSystem: Updatable {
                     if collision.normal.dy != 0 {
                         position.y += collision.overlapY * collision.normal.dy
                         velocity.dy = 0
+                        
+                        if var jump = componentManager.get(JumpComponent.self, for: entity) {
+                            jump.isJumping = false
+                            
+                            componentManager.add(jump, to: entity)
+                        }
                     } else {
                         let tileAtNormal: CGPoint = .init(
                             x: collision.position.x + (collision.normal.dx * 16.0),
